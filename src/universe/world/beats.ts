@@ -183,16 +183,13 @@ function careerBriefing(station: StationContent): Briefing {
     title: station.title,
     eyebrow: 'Experience',
     placeholder: experience.some((entry) => entry.placeholder),
-    beats: experience.map((entry, index) => ({
+    beats: experience.map((entry) => ({
       id: entry.id,
       kicker: entry.period,
       title: `${entry.organisation} · ${entry.role}`,
       body: `${entry.location}. ${entry.summary}`,
       bullets: entry.highlights.slice(0, 4),
       chips: entry.stack,
-      ...(index === experience.length - 1
-        ? { link: { label: 'See the full timeline', href: sectionHref.experience } }
-        : {}),
       speech: firstSentences(entry.summary),
     })),
   };
@@ -213,7 +210,7 @@ function capabilitiesBriefing(station: StationContent): Briefing {
           title: group.label,
           body: group.items.map((item) => item.name).join(' · '),
         })),
-        link: { label: 'See the capability matrix', href: sectionHref.experience },
+        link: { label: 'See the skills', href: sectionHref.skills },
         speech: `${profile.yearsExperience} years across ${stackGroups
           .map((group) => group.label)
           .join(', ')}.`,

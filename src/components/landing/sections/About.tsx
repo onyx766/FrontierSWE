@@ -8,7 +8,6 @@ import { profile } from '@/data/profile';
 import { cn } from '@/lib/utils';
 import styles from './About.module.css';
 import { AboutPortrait } from './AboutPortrait';
-import { AboutPrinciples } from './AboutPrinciples';
 
 /** "Engineer first. Product-minded always." → the first sentence, then the accented rest. */
 function splitTitle(title: string): [string, string] {
@@ -29,7 +28,7 @@ function wholeHyphenated(text: string): ReactNode {
 
 /**
  * About: the portrait illustration beside a short introduction, the facts
- * and the calls to action, then the working principles across the full width.
+ * and the calls to action.
  */
 export function About() {
   const [lead, accent] = splitTitle(about.title);
@@ -105,7 +104,6 @@ export function About() {
           </Reveal>
         </div>
 
-        <AboutPrinciples />
       </div>
     </section>
   );

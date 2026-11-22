@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git check-ignore *)",
+      "Bash(curl -s http://127.0.0.1:3000/)",
+      "PowerShell(Set-Location -LiteralPath 'F:\\\\FrontierSWE'; $a = npm audit --json 2>$null | ConvertFrom-Json; $a.vulnerabilities.PSObject.Properties | ForEach-Object { $v = $_.Value; \"{0} | {1} | range {2} | direct={3} | fix={4}\" -f $_.Name, $v.severity, $v.range, $v.isDirect, \\($v.fixAvailable | ConvertTo-Json -Compress\\); $v.via | ForEach-Object { if \\($_ -is [string]\\) { \"   via $_\" } else { \"   $\\($_.title\\) [$\\($_.range\\)] $\\($_.url\\)\" } } })",
+      "PowerShell(Set-Location -LiteralPath 'F:\\\\FrontierSWE'; \"--- tsc ---\"; npx tsc --noEmit 2>&1 | Select-Object -First 5; \"--- tests ---\"; npx vitest run 2>&1 | Select-String -Pattern 'Test Files|Tests |FAIL'; \"--- lint ---\"; npx eslint src 2>&1 | Select-Object -Last 5; \"lint exit: $LASTEXITCODE\"; \"--- build ---\"; npx next build 2>&1 | Select-String -Pattern 'Next.js 16|Compiled|rror|Failed|/world|Route')"
+    ],
+    "additionalDirectories": [
+      "f:\\FrontierSWE"
+    ]
+  }
+}

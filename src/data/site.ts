@@ -10,30 +10,12 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3
   '',
 );
 
-export interface NavItem {
-  label: string;
-  href: string;
-}
-
-/**
- * The site is one page: every destination is a section of the homepage.
- * Used by the 3D world's top bar, which links back into those sections.
- */
-export const navItems: NavItem[] = [
-  { label: 'Projects', href: '/#projects' },
-  { label: 'Experience', href: '/#experience' },
-  { label: 'Skills', href: '/#skills' },
-  { label: 'Services', href: '/#services' },
-  { label: 'About', href: '/#about' },
-];
-
 /** Homepage sections the 3D world links back to. */
 export const sectionHref = {
   projects: '/#projects',
-  experience: '/#experience',
+  skills: '/#skills',
   services: '/#services',
   about: '/#about',
-  architecture: '/#architecture',
   contact: '/#contact',
 } as const;
 

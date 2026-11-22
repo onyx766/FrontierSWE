@@ -4,10 +4,7 @@ import { StatsStrip } from '@/components/landing/hero/StatsStrip';
 import { About } from '@/components/landing/sections/About';
 import { Contact } from '@/components/landing/sections/Contact';
 import { Engagement } from '@/components/landing/sections/Engagement';
-import { Experience } from '@/components/landing/sections/Experience';
 import { FinalCta } from '@/components/landing/sections/FinalCta';
-import { HowIEngineer } from '@/components/landing/sections/HowIEngineer';
-import { Process } from '@/components/landing/sections/Process';
 import { Projects } from '@/components/landing/sections/Projects';
 import { Services } from '@/components/landing/sections/Services';
 import { Skills } from '@/components/landing/sections/Skills';
@@ -65,10 +62,7 @@ export default function HomePage() {
       <TechMarquee />
       <Skills />
       <Projects />
-      <Experience />
-      <HowIEngineer />
       <Services />
-      <Process />
       <Engagement />
       <About />
       <Contact />

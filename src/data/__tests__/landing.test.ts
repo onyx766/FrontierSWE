@@ -2,8 +2,6 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
-  architectureIntro,
-  experienceIntro,
   finalCta,
   footer,
   hero,
@@ -70,14 +68,6 @@ describe('landing data', () => {
     }
   });
 
-  it('never puts two projects with the same layout next to each other, except grouped pairs', () => {
-    archiveProjects.forEach((project, i) => {
-      const prev = archiveProjects[i - 1];
-      if (!prev || project.layout === 'pair' || project.layout === 'open-source') return;
-      expect(project.layout).not.toBe(prev.layout);
-    });
-  });
-
   it('counts disciplines from the projects themselves', () => {
     for (const discipline of disciplineCounts) {
       expect(discipline.count).toBe(
@@ -97,8 +87,6 @@ describe('landing data', () => {
       hero.primaryCta.href,
       hero.secondaryCta.href,
       hero.worldCta.href,
-      experienceIntro.more.href,
-      architectureIntro.more.href,
       servicesIntro.more.href,
       quickTasks.more.href,
       about.secondaryCta.href,

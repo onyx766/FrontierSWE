@@ -25,9 +25,8 @@ export const profile: Profile = {
       'Taking on new engineering work now — from a single broken endpoint to a full production AI system.',
   },
   contact: {
-    email: 'ryanma02228@gmail.com',
+    email: 'onyxdev88@gmail.com',
     github: 'https://github.com/onyx766',
-    linkedin: 'https://www.linkedin.com/in/ryanyma/',
     telegram: 'onyxdev766',
     x: undefined,
     // Drop a PDF in /public and point this at it, or leave undefined.

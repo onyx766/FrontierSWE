@@ -232,12 +232,8 @@ export const hudCopy = {
   brand: { name: 'Onyx', title: 'Engineering Universe' },
   exit: { label: 'Exit 3D', long: 'Return to portfolio' },
   skipToLog: 'Skip to mission log',
-  cta: 'Start a Project',
-  menu: { open: 'Open menu', close: 'Close menu' },
-  /** Short pill text per `AvailabilityState`; the full label is in `profile.availability`. */
-  availability: { available: 'Available', limited: 'Limited', unavailable: 'Booked' },
   yearsUnit: 'years',
-  status: { title: 'System status', link: 'Open the system map on the portfolio' },
+  status: { title: 'System status', link: 'See the projects on the portfolio' },
   explore: {
     title: 'Explore',
     hint: 'Drag · Scroll · Click',

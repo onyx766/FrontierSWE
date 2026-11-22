@@ -1,6 +1,5 @@
 /*
- * About: the facts grid beside the intro. The portrait and the principles
- * have their own modules.
+ * About: the facts grid beside the intro. The portrait has its own module.
  */
 
 /* Each fact is a <div> of <dt> + <dd> — all a <dl> group may contain — so the

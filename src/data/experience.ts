@@ -14,7 +14,6 @@ export const experience: ExperienceEntry[] = [
     role: 'Software Engineer',
     organisation: 'Instagram',
     period: 'Oct 2025 – Apr 2026',
-    years: '2025 – 2026',
     location: 'New York City',
     summary:
       'Graph API and Messaging Platform: high-throughput endpoints, Kafka event pipelines and webhooks for business and creator integrations.',
@@ -34,7 +33,6 @@ export const experience: ExperienceEntry[] = [
     role: 'Software Engineer',
     organisation: 'Amazon',
     period: 'Aug 2022 – Sep 2025',
-    years: '2022 – 2025',
     location: 'New York City',
     summary: 'Real-time in-store ad serving, campaign targeting and advertiser analytics on AWS.',
     highlights: [
@@ -53,7 +51,6 @@ export const experience: ExperienceEntry[] = [
     role: 'Software Engineer',
     organisation: 'TikTok',
     period: 'Jul 2020 – Aug 2022',
-    years: '2020 – 2022',
     location: 'San Francisco Bay Area',
     summary:
       'Developer platform: the portal, OAuth and webhook infrastructure behind thousands of third-party integrations.',

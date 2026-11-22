@@ -72,10 +72,3 @@ export function SpeakerIcon({ muted, ...props }: SVGProps<SVGSVGElement> & { mut
   );
 }
 
-export function MenuIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <Icon {...props}>
-      <path d="M2.5 5h11M2.5 11h11" />
-    </Icon>
-  );
-}

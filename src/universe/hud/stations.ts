@@ -55,9 +55,9 @@ export function stationHref({ subject }: StationContent): string {
       return sectionHref.contact;
     case 'services':
       return sectionHref.services;
-    case 'career':
     case 'capabilities':
-      return sectionHref.experience;
+      return sectionHref.skills;
+    case 'career':
     case 'about':
     case 'principles':
       return sectionHref.about;

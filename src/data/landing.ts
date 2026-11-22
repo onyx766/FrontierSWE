@@ -1,6 +1,5 @@
 import type { IconName } from '@/components/landing/primitives/Icon';
 import type { TechIconName } from '@/components/landing/primitives/techIconNames';
-import { experience, principles } from '@/data/experience';
 import { profile } from '@/data/profile';
 import { engagementModels, smallTasks } from '@/data/services';
 import { worldHref } from '@/data/universe';
@@ -12,7 +11,7 @@ import type { ArchitectureSpec } from '@/lib/types';
  * ─────────────────────────────────────────────────────────────────────────────
  * All copy for the homepage lives here; components only render it. Where the
  * homepage repeats something the rest of the site already says (profile,
- * projects, services, principles) it is imported, not restated.
+ * projects, services) it is imported, not restated.
  *
  * Values marked [CONFIRM] came from the homepage design rather than from the
  * other data files — check them before going live.
@@ -28,9 +27,8 @@ export interface LandingLink {
 /** In-page sections the nav links to and highlights while scrolling. */
 export const navSections: { id: string; label: string }[] = [
   { id: 'home', label: 'Home' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
   { id: 'services', label: 'Services' },
   { id: 'about', label: 'About' },
 ];
@@ -276,8 +274,6 @@ export const skillTabs: SkillTab[] = [
  *                    labelled as such on the page.
  */
 
-export type ProjectVisualKind = 'agents' | 'rag' | 'vision';
-
 /** The disciplines the archive shows, counted from the projects themselves. */
 export const projectDisciplines = [
   { id: 'ai', label: 'AI / LLM', icon: 'sparkles' },
@@ -290,9 +286,6 @@ export const projectDisciplines = [
 ] as const satisfies readonly { id: string; label: string; icon: IconName }[];
 
 export type ProjectDiscipline = (typeof projectDisciplines)[number]['id'];
-
-/** How a project is laid out in the archive; consecutive projects never share one. */
-export type ProjectLayout = 'split' | 'split-reverse' | 'wide' | 'pair' | 'open-source';
 
 export interface LandingProject {
   slug: string;
@@ -312,11 +305,8 @@ export interface LandingProject {
   stack: string[];
   href: string;
   host: string;
-  layout: ProjectLayout;
   /** A screenshot of the live product, under /public/projects. */
   screenshot?: { src: string; alt: string };
-  /** An animated illustration (ProjectVisual). */
-  visual?: ProjectVisualKind;
   /** Set for open-source products Onyx worked with but did not create. */
   openSource?: { platform: string };
   /** The system diagram the 3D world's hologram draws, where the architecture is known. */
@@ -342,9 +332,7 @@ export const archiveProjects: LandingProject[] = [
     stack: ['Next.js', 'React', 'TypeScript', 'Supabase / PostgreSQL', 'Perplexity Sonar', 'Fly.io workers'],
     href: 'https://zypact.com',
     host: 'zypact.com',
-    layout: 'split',
     screenshot: { src: '/projects/zypact.jpg', alt: 'The Zypact homepage' },
-    visual: 'rag',
     architecture: {
       layers: [
         { label: 'Client', nodes: [{ id: 'web', label: 'Web App', detail: 'Next.js' }] },
@@ -409,9 +397,7 @@ export const archiveProjects: LandingProject[] = [
     stack: ['Python', 'OpenCV', 'NumPy', 'Raspberry Pi', 'Ed25519 licensing'],
     href: 'https://bpspro.co',
     host: 'bpspro.co',
-    layout: 'split-reverse',
     screenshot: { src: '/projects/bps-pro.jpg', alt: 'The BPS Pro-Score homepage' },
-    visual: 'vision',
     architecture: {
       layers: [
         { label: 'Input', nodes: [{ id: 'camera', label: 'Overhead Camera', detail: 'or a recorded clip' }] },
@@ -472,9 +458,7 @@ export const archiveProjects: LandingProject[] = [
     stack: ['LLM', 'Twilio', 'Firebase', 'Stripe'],
     href: 'https://xdial.ai',
     host: 'xdial.ai',
-    layout: 'wide',
     screenshot: { src: '/projects/xdial.jpg', alt: 'The xDial AI homepage' },
-    visual: 'agents',
   },
   {
     slug: 'bioreact',
@@ -494,7 +478,6 @@ export const archiveProjects: LandingProject[] = [
     stack: ['Next.js', 'React', 'AI / ML'],
     href: 'https://www.bioreact.co/',
     host: 'bioreact.co',
-    layout: 'split',
     screenshot: { src: '/projects/bioreact.jpg', alt: 'The BioReact homepage' },
   },
   {
@@ -514,7 +497,6 @@ export const archiveProjects: LandingProject[] = [
     stack: ['React', 'Vite'],
     href: 'https://www.fanforgecf.com/',
     host: 'fanforgecf.com',
-    layout: 'pair',
     screenshot: { src: '/projects/fanforge.jpg', alt: 'The FanForge marketplace homepage' },
   },
   {
@@ -534,7 +516,6 @@ export const archiveProjects: LandingProject[] = [
     stack: [],
     href: 'https://www.trangapods.com/',
     host: 'trangapods.com',
-    layout: 'pair',
     screenshot: { src: '/projects/tranga-pods.jpg', alt: 'The Tranga Pods homepage' },
   },
   {
@@ -549,7 +530,6 @@ export const archiveProjects: LandingProject[] = [
     stack: ['PHP', 'MySQL'],
     href: 'https://www.dolibarr.org/',
     host: 'dolibarr.org',
-    layout: 'open-source',
     openSource: { platform: 'Open-source ERP & CRM' },
   },
   {
@@ -564,7 +544,6 @@ export const archiveProjects: LandingProject[] = [
     stack: ['PHP', 'JSON-RPC'],
     href: 'https://kanboard.org/',
     host: 'kanboard.org',
-    layout: 'open-source',
     openSource: { platform: 'Open-source Kanban' },
   },
 ];
@@ -584,118 +563,7 @@ export const projectsIntro = {
   eyebrow: 'Projects',
   title: 'Engineering Work Archive',
   description: `${archiveProjects.length} real projects across AI systems, computer vision, SaaS platforms, full-stack products and PHP.`,
-  indexTitle: 'Project Index',
 };
-
-/* ──────────────────────────────── Experience ────────────────────────────── */
-
-export interface TimelineEntry {
-  /** Year range for the pill and the summit milestone, e.g. "2022 – 2025". */
-  period: string;
-  company: string;
-  role: string;
-  /** Exact months, shown beside the role. */
-  dates: string;
-  location: string;
-  summary: string;
-  highlights: string[];
-  tech: string[];
-  current?: boolean;
-}
-
-export const experienceIntro = {
-  title: 'Experience',
-  accent: `${profile.yearsExperience} Years`,
-  description:
-    'Developer platforms, real-time event pipelines and high-throughput APIs at Instagram, Amazon and TikTok.',
-  more: { label: 'How I work', href: '#about' } satisfies LandingLink,
-};
-
-/** The homepage timeline, read from the one career record in experience.ts. */
-export const timeline: TimelineEntry[] = experience.map((entry) => ({
-  period: entry.years,
-  company: entry.organisation,
-  role: entry.role,
-  dates: entry.period,
-  location: entry.location,
-  summary: entry.summary,
-  highlights: entry.highlights.slice(0, 3),
-  tech: entry.stack,
-}));
-
-/* ───────────────────────────── How I engineer ───────────────────────────── */
-
-export interface FlowNode {
-  id: string;
-  label: string;
-  caption: string;
-  /** Interface icon, or a technology glyph when `tech` is set. */
-  icon: IconName;
-  tech?: TechIconName;
-  /** Shown on hover/focus: what this layer is responsible for. */
-  detail: string;
-}
-
-export const architectureIntro = {
-  title: 'How I Engineer',
-  description: 'A practical, end-to-end approach to turning ideas into reliable products.',
-  more: { label: 'See It in Projects', href: '#projects' } satisfies LandingLink,
-};
-
-/** The main request path, left to right. */
-export const flowPath: FlowNode[] = [
-  {
-    id: 'user',
-    label: 'User',
-    caption: 'Browser / App',
-    icon: 'user',
-    detail: 'A request starts with a person: every layer after this exists to answer them quickly and correctly.',
-  },
-  {
-    id: 'nextjs',
-    label: 'Next.js',
-    caption: '(Frontend)',
-    icon: 'monitor',
-    tech: 'nextjs',
-    detail: 'Server components by default, streaming UI for AI responses, a typed client for the API.',
-  },
-  {
-    id: 'api',
-    label: 'API',
-    caption: '(FastAPI)',
-    icon: 'bolt',
-    tech: 'fastapi',
-    detail: 'Validation, auth and rate limits at the edge; long work handed to background jobs.',
-  },
-  {
-    id: 'agents',
-    label: 'AI Agents',
-    caption: '(LLM / Tools)',
-    icon: 'robot',
-    tech: 'agents',
-    detail: 'Model calls and a typed tool registry, with step budgets and a full trace of every run.',
-  },
-];
-
-/** Where the agents layer fans out to. */
-export const flowStores: FlowNode[] = [
-  {
-    id: 'redis',
-    label: 'Redis',
-    caption: '(Cache / Queue)',
-    icon: 'server',
-    tech: 'redis',
-    detail: 'Caching, job queues and pub/sub fan-out for realtime progress.',
-  },
-  {
-    id: 'postgres',
-    label: 'PostgreSQL',
-    caption: '(Database)',
-    icon: 'database',
-    tech: 'postgresql',
-    detail: 'The source of truth: relational data, run traces and pgvector embeddings in one place.',
-  },
-];
 
 /* ───────────────────────────────── Services ─────────────────────────────── */
 
@@ -767,48 +635,6 @@ export const quickTasks = {
   more: { label: 'Ask about a task', href: '#contact' } satisfies LandingLink,
 };
 
-/* ───────────────────────────────── Process ──────────────────────────────── */
-
-export interface ProcessStep {
-  title: string;
-  description: string;
-  icon: IconName;
-  output: string;
-}
-
-export const processIntro = {
-  eyebrow: 'Process',
-  title: 'From idea to production',
-  description: 'The same four steps whether it is a one-day fix or a full platform — scaled to the work.',
-};
-
-export const processSteps: ProcessStep[] = [
-  {
-    title: 'Discover',
-    description: 'Understand the problem, the users and the constraints, then agree a written scope.',
-    icon: 'compass',
-    output: 'Scope & assumptions',
-  },
-  {
-    title: 'Architect',
-    description: 'Design the data model, APIs, AI components and failure modes — trade-offs written down.',
-    icon: 'pen-tool',
-    output: 'Architecture notes',
-  },
-  {
-    title: 'Build',
-    description: 'Ship in reviewable increments with tests and traces, so the system works at every step.',
-    icon: 'code',
-    output: 'Working increments',
-  },
-  {
-    title: 'Launch & Scale',
-    description: 'Deploy with monitoring from day one, then measure, tune and scale what matters.',
-    icon: 'rocket',
-    output: 'Production + handover',
-  },
-];
-
 /* ──────────────────────────── Ways to work together ──────────────────────── */
 
 export const engagementIntro = {
@@ -841,9 +667,7 @@ export const about = {
   ],
   /** Glyphs that orbit the portrait mark. */
   orbit: ['openai', 'python', 'react', 'postgresql', 'docker', 'claude', 'nextjs', 'redis'] as TechIconName[],
-  secondaryCta: { label: 'See my experience', href: '#experience' } satisfies LandingLink,
-  principlesTitle: 'Principles I work by',
-  principles,
+  secondaryCta: { label: 'See my projects', href: '#projects' } satisfies LandingLink,
 };
 
 /* ───────────────────────────────── Contact ──────────────────────────────── */
@@ -880,9 +704,8 @@ export const footer = {
     {
       label: 'Explore',
       items: [
-        { label: 'Projects', href: '#projects' },
-        { label: 'Experience', href: '#experience' },
         { label: 'Skills', href: '#skills' },
+        { label: 'Projects', href: '#projects' },
         { label: '3D World', href: worldHref() },
       ],
     },
@@ -891,7 +714,7 @@ export const footer = {
       items: [
         { label: 'AI Development', href: '#services' },
         { label: 'SaaS Development', href: '#services' },
-        { label: 'System Design', href: '#architecture' },
+        { label: 'System Design', href: '#services' },
         { label: 'Small tasks', href: '#small-tasks' },
       ],
     },

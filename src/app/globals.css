@@ -735,26 +735,6 @@
     height: calc(38.5 * var(--u));
   }
 
-  .uh-nav {
-    display: flex;
-    align-items: center;
-    gap: calc(41.8 * var(--u));
-    margin-top: calc(1.5 * var(--u));
-    margin-right: calc(38.5 * var(--u));
-  }
-
-  .uh-nav-link {
-    color: #edeef2;
-    font-size: calc(15 * var(--u));
-    font-weight: 450;
-    line-height: calc(20 * var(--u));
-    transition: color 180ms;
-  }
-
-  .uh-nav-link:hover {
-    color: var(--uh-blue);
-  }
-
   /* Leaving the world. On screen in every view and at every width. */
   .uh-exit {
     display: inline-flex;
@@ -763,7 +743,6 @@
     height: calc(37 * var(--u));
     min-height: 32px;
     padding: 0 calc(15 * var(--u)) 0 calc(12 * var(--u));
-    margin-right: calc(34 * var(--u));
     border: 1px solid rgb(130 180 240 / 0.3);
     border-radius: 999px;
     background: rgb(5 11 26 / 0.78);
@@ -791,105 +770,6 @@
 
   .uh-exit:hover .uh-exit-arrow {
     transform: translateX(-2px);
-  }
-
-  .uh-available {
-    display: inline-flex;
-    align-items: center;
-    width: calc(113 * var(--u));
-    height: calc(37 * var(--u));
-    padding-left: calc(16.5 * var(--u));
-    gap: calc(7.5 * var(--u));
-    margin-right: calc(17 * var(--u));
-    border: 1px solid rgb(90 190 150 / 0.2);
-    border-radius: 999px;
-    background: rgb(7 30 29 / 0.82);
-    color: var(--uh-mint);
-    font-size: calc(15 * var(--u));
-  }
-
-  .uh-available-dot {
-    width: calc(9 * var(--u));
-    height: calc(9 * var(--u));
-    flex: none;
-    border-radius: 50%;
-    background: currentColor;
-    box-shadow: 0 0 calc(8 * var(--u)) currentColor;
-  }
-
-  .uh-available[data-state='limited'] {
-    color: var(--color-warn);
-  }
-
-  .uh-available[data-state='unavailable'] {
-    color: var(--color-error);
-  }
-
-  .uh-cta {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: calc(169 * var(--u));
-    height: calc(38.5 * var(--u));
-    padding-left: calc(2 * var(--u));
-    gap: calc(7 * var(--u));
-    border-radius: 999px;
-    background: rgb(5 11 26 / 0.86);
-    box-shadow:
-      calc(-4 * var(--u)) 0 calc(16 * var(--u)) rgb(70 150 255 / 0.42),
-      calc(4 * var(--u)) 0 calc(16 * var(--u)) rgb(190 110 255 / 0.42);
-    color: #fff;
-    font-size: calc(15.2 * var(--u));
-    font-weight: 600;
-    white-space: nowrap;
-    transition: box-shadow 220ms;
-  }
-
-  .uh-cta::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: calc(1.6 * var(--u));
-    background: linear-gradient(95deg, #5aa9ff, #7fa8ff 42%, #b78cff 74%, #d08bff);
-    mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    mask-composite: exclude;
-  }
-
-  .uh-cta:hover {
-    box-shadow:
-      calc(-3 * var(--u)) 0 calc(22 * var(--u)) rgb(70 150 255 / 0.6),
-      calc(3 * var(--u)) 0 calc(22 * var(--u)) rgb(190 110 255 / 0.6);
-  }
-
-  .uh-cta-arrow {
-    width: calc(16 * var(--u));
-    height: calc(16 * var(--u));
-    stroke-width: 1.3;
-  }
-
-  .uh-menu-button {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border: 1px solid rgb(130 180 240 / 0.28);
-    border-radius: 12px;
-    background: rgb(7 12 24 / 0.8);
-    color: #e6e9f0;
-  }
-
-  .uh-menu {
-    position: absolute;
-    top: 64px;
-    right: 12px;
-    left: 12px;
-    padding: 8px 16px 14px;
-    border-radius: 16px;
   }
 
   /* ── Opening statement ────────────────────────────────────────────────── */
@@ -2121,31 +2001,9 @@
   /* ── Narrower windows ─────────────────────────────────────────────────── */
 
   @media (max-width: 1239px) {
-    .uh-nav {
-      gap: calc(30 * var(--u));
-      margin-right: calc(24 * var(--u));
-    }
-
     .uh-root[data-briefing='true'] .uh-map,
     .uh-root[data-briefing='true'] .uh-controls {
       display: none;
-    }
-  }
-
-  @media (max-width: 1023px) {
-    .uh-nav,
-    .uh-bar-right .uh-available {
-      display: none;
-    }
-
-    .uh-menu-button {
-      display: flex;
-      margin-left: 10px;
-    }
-
-    .uh-menu {
-      left: auto;
-      width: 280px;
     }
   }
 
@@ -2185,19 +2043,11 @@
       height: 40px;
     }
 
-    .uh-bar-right .uh-cta {
-      display: none;
-    }
-
     .uh-exit {
       height: 38px;
       margin-right: 0;
       padding: 0 13px 0 11px;
       font-size: 13px;
-    }
-
-    .uh-menu .uh-available {
-      margin-right: 0;
     }
 
     .uh-hero {

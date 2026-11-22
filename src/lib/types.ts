@@ -204,8 +204,6 @@ export interface ExperienceEntry {
   organisation: string;
   /** Exact months, e.g. "Aug 2022 – Sep 2025". */
   period: string;
-  /** Year range for compact labels, e.g. "2022 – 2025". */
-  years: string;
   location: string;
   summary: string;
   highlights: string[];

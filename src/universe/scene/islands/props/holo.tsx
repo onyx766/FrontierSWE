@@ -1081,6 +1081,7 @@ export function getScreenMaterial(atlas: THREE.Texture): THREE.ShaderMaterial {
       varying vec3 vShape;
       varying float vPhase;
       varying float vBack;
+      varying vec3 vWorld;
 
       void main() {
         vec3 moved = position;
@@ -1091,6 +1092,7 @@ export function getScreenMaterial(atlas: THREE.Texture): THREE.ShaderMaterial {
         vShape = aShape;
         vPhase = aMotion.y;
         vBack = aMotion.z;
+        vWorld = (modelMatrix * vec4(moved, 1.0)).xyz;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(moved, 1.0);
       }
     `,
@@ -1103,6 +1105,7 @@ export function getScreenMaterial(atlas: THREE.Texture): THREE.ShaderMaterial {
       varying vec3 vShape;
       varying float vPhase;
       varying float vBack;
+      varying vec3 vWorld;
 
       float roundedBox(vec2 point, vec2 size, float radius) {
         vec2 q = abs(point) - size + radius;
@@ -1113,6 +1116,22 @@ export function getScreenMaterial(atlas: THREE.Texture): THREE.ShaderMaterial {
         float corner = vShape.x;
         float lineWidth = vShape.y;
         float gain = vShape.z;
+
+        /*
+         * Edge-on, a panel is a sliver thinner than a pixel. Being additive, the
+         * layers of a curved dashboard pile up in that sliver into one very bright
+         * line, which the bloom spreads into a glare, and the sliver is drawn in
+         * some frames and missed in others as the panels drift, so the glare
+         * flashes. Like a real sheet of light, a panel fades out as it turns
+         * edge-on. The face normal comes from screen derivatives; a degenerate
+         * one counts as edge-on rather than risking NaN reaching the bloom.
+         */
+        vec3 faceCross = cross(dFdx(vWorld), dFdy(vWorld));
+        float faceLength = length(faceCross);
+        float facing = faceLength > 1e-12
+          ? abs(dot(faceCross / faceLength, normalize(cameraPosition - vWorld)))
+          : 0.0;
+        float faceOn = smoothstep(0.06, 0.3, facing);
 
         float edge = roundedBox(vLocal.xy, vLocal.zw, corner);
         float pixel = fwidth(edge);
@@ -1139,7 +1158,7 @@ export function getScreenMaterial(atlas: THREE.Texture): THREE.ShaderMaterial {
 
         vec3 content = texture2D(uMap, vUv).rgb * gain * scan * sweep * flicker;
         vec3 color = content + vFrame * (frame + haze);
-        color *= mask * (gl_FrontFacing ? 1.0 : vBack);
+        color *= mask * faceOn * (gl_FrontFacing ? 1.0 : vBack);
         gl_FragColor = vec4(color, 1.0);
         #include <colorspace_fragment>
       }
