@@ -8,8 +8,8 @@ import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${profile.name} — ${profile.role}`,
-    template: `%s — ${profile.name}`,
+    default: `${profile.name} | ${profile.role}`,
+    template: `%s | ${profile.name}`,
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
@@ -55,7 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Marks that JavaScript is running, synchronously and before any content
           paints. The scroll-reveal CSS is scoped to `html[data-js]`, so without
           JavaScript nothing is hidden behind an IntersectionObserver that will
-          never fire — the page simply renders fully visible.
+          never fire, the page simply renders fully visible.
         */}
         <script
           dangerouslySetInnerHTML={{ __html: "document.documentElement.dataset.js='1'" }}

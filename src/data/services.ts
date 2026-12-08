@@ -22,7 +22,7 @@ export const services: Service[] = [
       'Token, cost and latency budgets with monitoring',
       'Evaluation set and regression suite running in CI',
     ],
-    typicalScope: '2 — 8 weeks',
+    typicalScope: '2 to 8 weeks',
   },
   {
     id: 'backend-api-development',
@@ -37,7 +37,7 @@ export const services: Service[] = [
       'Background jobs on a real queue with retries and dead-letter handling',
       'Test suite covering the contract, not just the units',
     ],
-    typicalScope: '2 — 10 weeks',
+    typicalScope: '2 to 10 weeks',
   },
   {
     id: 'saas-development',
@@ -52,7 +52,7 @@ export const services: Service[] = [
       'Subscription and usage metering wired to a billing provider',
       'Admin console for support and plan management',
     ],
-    typicalScope: '4 — 12 weeks',
+    typicalScope: '4 to 12 weeks',
   },
   {
     id: 'ai-agent-development',
@@ -67,7 +67,7 @@ export const services: Service[] = [
       'Append-only execution traces for replay and debugging',
       'Streaming progress to the client while a run is in flight',
     ],
-    typicalScope: '3 — 10 weeks',
+    typicalScope: '3 to 10 weeks',
   },
   {
     id: 'rag-systems',
@@ -82,14 +82,14 @@ export const services: Service[] = [
       'Evaluation harness reporting recall and citation accuracy',
       'Versioned indexes with zero-downtime re-indexing',
     ],
-    typicalScope: '3 — 8 weeks',
+    typicalScope: '3 to 8 weeks',
   },
   {
     id: 'api-integrations',
     title: 'Third-Party API Integrations',
     domain: 'core-engine',
     summary:
-      'Payment, CRM, email, vendor and AI provider APIs wrapped behind an interface you own — with retries, webhooks and replay safety.',
+      'Payment, CRM, email, vendor and AI provider APIs wrapped behind an interface you own, with retries, webhooks and replay safety.',
     deliverables: [
       'Adapter layer isolating your domain from the vendor model',
       'Retries, backoff and rate-limit handling',
@@ -97,7 +97,7 @@ export const services: Service[] = [
       'Sandbox and production configuration separated',
       'Integration tests against recorded vendor responses',
     ],
-    typicalScope: '1 — 4 weeks',
+    typicalScope: '1 to 4 weeks',
   },
   {
     id: 'database-architecture',
@@ -112,7 +112,7 @@ export const services: Service[] = [
       'Durable job queues with retries and visibility',
       'Documented data model and ownership boundaries',
     ],
-    typicalScope: '1 — 6 weeks',
+    typicalScope: '1 to 6 weeks',
   },
   {
     id: 'realtime-systems',
@@ -127,7 +127,7 @@ export const services: Service[] = [
       'Transactional outbox so state and events cannot diverge',
       'Client library with backoff and idempotent application',
     ],
-    typicalScope: '2 — 8 weeks',
+    typicalScope: '2 to 8 weeks',
   },
   {
     id: 'performance-scalability',
@@ -142,7 +142,7 @@ export const services: Service[] = [
       'Caching where invalidation is well defined',
       'Dashboards and regression alerts',
     ],
-    typicalScope: '1 — 4 weeks',
+    typicalScope: '1 to 4 weeks',
   },
   {
     id: 'debugging-existing-apps',
@@ -157,14 +157,14 @@ export const services: Service[] = [
       'Regression test covering the failure',
       'Written notes on anything adjacent that is likely to break next',
     ],
-    typicalScope: '1 day — 2 weeks',
+    typicalScope: '1 day to 2 weeks',
   },
   {
     id: 'deployment-production',
     title: 'Deployment / Production Problems',
     domain: 'infrastructure',
     summary:
-      'Getting an application deployed properly, or fixing one that is misbehaving in production — containers, CI/CD, monitoring, incidents.',
+      'Getting an application deployed properly, or fixing one that is misbehaving in production: containers, CI/CD, monitoring, incidents.',
     deliverables: [
       'Multi-stage Dockerfiles and a working Compose setup',
       'CI/CD pipeline that type-checks, tests, builds and deploys',
@@ -172,14 +172,14 @@ export const services: Service[] = [
       'Structured logs, error tracking and uptime alerting',
       'Diagnosis and fix for the live issue, with notes',
     ],
-    typicalScope: '2 days — 4 weeks',
+    typicalScope: '2 days to 4 weeks',
   },
   {
     id: 'mvp-development',
     title: 'MVP Development',
     domain: 'frontend',
     summary:
-      'Taking an idea to a working product that real users can use — scoped so the first version ships, built so the second is not a rewrite.',
+      'Taking an idea to a working product that real users can use, scoped so the first version ships, built so the second is not a rewrite.',
     deliverables: [
       'Scope cut to what proves the idea',
       'Next.js frontend with a typed API behind it',
@@ -187,7 +187,7 @@ export const services: Service[] = [
       'Deployed with monitoring from day one',
       'Handover notes and a clear path to version two',
     ],
-    typicalScope: '3 — 10 weeks',
+    typicalScope: '3 to 10 weeks',
   },
 ];
 
@@ -204,43 +204,43 @@ export const smallTasks: SmallTask[] = [
     title: 'Fix a backend or API problem',
     description:
       'An endpoint returning the wrong thing, failing under load, or breaking on an edge case. Reproduced, fixed at the cause, covered by a test.',
-    turnaround: '1 — 3 days',
+    turnaround: '1 to 3 days',
   },
   {
     title: 'Build an API integration',
     description:
-      'Connect a third-party service properly — auth, retries, webhook verification, error handling — rather than a fetch call that works once.',
-    turnaround: '2 — 5 days',
+      'Connect a third-party service properly (auth, retries, webhook verification, error handling) rather than a fetch call that works once.',
+    turnaround: '2 to 5 days',
   },
   {
     title: 'Add OpenAI or Claude functionality',
     description:
       'A model-powered feature added to an existing application: streaming, structured output, cost control and sensible failure behaviour.',
-    turnaround: '2 — 5 days',
+    turnaround: '2 to 5 days',
   },
   {
     title: 'Fix a Next.js issue',
     description:
       'Hydration errors, server and client boundary problems, caching and revalidation behaving unexpectedly, build failures, slow routes.',
-    turnaround: '1 — 3 days',
+    turnaround: '1 to 3 days',
   },
   {
     title: 'Build a FastAPI or Node.js endpoint',
     description:
       'A new endpoint done properly: validation, auth, error shape, tests and documentation that matches the implementation.',
-    turnaround: '1 — 2 days',
+    turnaround: '1 to 2 days',
   },
   {
     title: 'Fix a PostgreSQL performance problem',
     description:
       'A slow query or page. Measured with EXPLAIN ANALYZE, fixed with the right index or rewrite, verified against a realistic workload.',
-    turnaround: '1 — 4 days',
+    turnaround: '1 to 4 days',
   },
   {
     title: 'Deploy or fix a production application',
     description:
-      'Get it deployed, containerised and monitored — or diagnose why the live version is failing, restarting or timing out.',
-    turnaround: '1 — 5 days',
+      'Get it deployed, containerised and monitored, or diagnose why the live version is failing, restarting or timing out.',
+    turnaround: '1 to 5 days',
   },
 ];
 
@@ -260,7 +260,7 @@ export const engagementModels: EngagementModel[] = [
   {
     title: 'Ongoing engineering',
     description:
-      'A recurring block of time per week as the senior engineer on an existing product — features, reviews, architecture, incidents.',
+      'A recurring block of time per week as the senior engineer on an existing product: features, reviews, architecture, incidents.',
     bestFor: 'Teams without a senior backend or AI engineer',
   },
   {
@@ -276,7 +276,7 @@ export const serviceFaqs: { question: string; answer: string }[] = [
   {
     question: 'Will you take a small, one-off task?',
     answer:
-      'Yes — that is what the small tasks section above is for. A single broken endpoint or a one-day integration is a normal engagement, not an inconvenience.',
+      'Yes, that is what the small tasks section above is for. A single broken endpoint or a one-day integration is a normal engagement, not an inconvenience.',
   },
   {
     question: 'Can you work on an existing codebase you did not write?',
@@ -296,7 +296,7 @@ export const serviceFaqs: { question: string; answer: string }[] = [
   {
     question: 'Do you work with existing engineering teams?',
     answer:
-      'Yes — as an additional senior engineer in your process: your repository, your review workflow, your standards.',
+      'Yes, as an additional senior engineer in your process: your repository, your review workflow, your standards.',
   },
   {
     question: 'What happens at the end of an engagement?',

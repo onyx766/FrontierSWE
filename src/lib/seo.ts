@@ -47,7 +47,7 @@ export function buildMetadata({
     keywords: [...BASE_KEYWORDS, ...keywords],
     alternates: { canonical: url },
     openGraph: {
-      title: `${title} — ${SITE_SHORT_NAME}`,
+      title: `${title} | ${SITE_SHORT_NAME}`,
       description,
       url,
       siteName: SITE_NAME,
@@ -57,7 +57,7 @@ export function buildMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${title} — ${SITE_SHORT_NAME}`,
+      title: `${title} | ${SITE_SHORT_NAME}`,
       description,
       images: [ogImage],
     },

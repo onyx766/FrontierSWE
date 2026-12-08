@@ -5,7 +5,7 @@ export function cn(...parts: Array<string | false | null | undefined>): string {
 
 /** Format a latency for the live feed and request traces. */
 export function formatLatency(ms: number | null): string {
-  if (ms === null) return '—';
+  if (ms === null) return '-';
   if (ms < 1000) return `${Math.round(ms)}ms`;
   return `${(ms / 1000).toFixed(2)}s`;
 }

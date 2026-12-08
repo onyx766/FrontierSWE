@@ -61,7 +61,7 @@ export function validateInquiry(input: Partial<InquiryPayload>): InquiryFieldErr
 
   const description = (input.description ?? '').trim();
   if (description.length < LIMITS.description.min) {
-    errors.description = `Add a little more detail — at least ${LIMITS.description.min} characters.`;
+    errors.description = `Add a little more detail: at least ${LIMITS.description.min} characters.`;
   } else if (description.length > LIMITS.description.max) {
     errors.description = 'That is longer than the form accepts. Send the summary and we can go deeper by email.';
   }
@@ -71,7 +71,7 @@ export function validateInquiry(input: Partial<InquiryPayload>): InquiryFieldErr
   }
 
   if (!isBudget(input.budget)) {
-    errors.budget = 'Pick a budget range — "not sure yet" is a valid answer.';
+    errors.budget = 'Pick a budget range. "Not sure yet" is a valid answer.';
   }
 
   if (!isTimeline(input.timeline)) {

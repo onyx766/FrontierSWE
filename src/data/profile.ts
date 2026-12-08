@@ -22,7 +22,7 @@ export const profile: Profile = {
     state: 'available',
     label: 'Available for projects',
     detail:
-      'Taking on new engineering work now — from a single broken endpoint to a full production AI system.',
+      'Taking on new engineering work now, from a single broken endpoint to a full production AI system.',
   },
   contact: {
     email: 'onyxdev88@gmail.com',

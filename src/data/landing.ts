@@ -71,7 +71,7 @@ export const hero = {
   eyebrow: 'Senior AI + Full-Stack Engineer',
   /** Rendered as three lines; the last word of the last line is the accent. */
   title: { lines: ['I Build', 'AI Products'], lastLead: 'That', lastAccent: 'Ship' },
-  subtitle: 'From idea to production — AI systems, scalable backends and SaaS products.',
+  subtitle: 'From idea to production: AI systems, scalable backends and SaaS products.',
   primaryCta: { label: 'View My Work', href: '#projects' } satisfies LandingLink,
   secondaryCta: { label: 'Start a Project', href: startProjectHref } satisfies LandingLink,
   annotation: ['Explore My', 'Engineering City', '(3D Experience)'],
@@ -597,7 +597,7 @@ export const landingServices: LandingService[] = [
     id: 'saas',
     title: 'SaaS Development',
     caption: 'End-to-end product building',
-    description: 'Auth, tenancy, billing hooks and the product surface — the foundation features are built on.',
+    description: 'Auth, tenancy, billing hooks and the product surface that the foundation features are built on.',
     icon: 'layers',
     href: '#contact',
   },
@@ -656,7 +656,7 @@ export const about = {
   eyebrow: 'About',
   title: 'Engineer first. Product-minded always.',
   paragraphs: [
-    `I'm ${profile.name} — a senior engineer who builds AI products end to end: the model calls and agent loops, the backend that keeps them honest, and the interface people actually use.`,
+    `I'm ${profile.name}, a senior engineer who builds AI products end to end: the model calls and agent loops, the backend that keeps them honest, and the interface people actually use.`,
     `For ${profile.yearsExperience} years I've designed and shipped production systems for startups and product teams, from a single broken endpoint to a full platform. I care about traces over guesses, boring infrastructure, and writing decisions down.`,
   ],
   facts: [

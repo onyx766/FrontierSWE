@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 import { OG_CONTENT_TYPE, OG_SIZE, OgCard } from '@/lib/og';
 import { capabilityStrip, profile } from '@/data/profile';
 
-export const alt = `${profile.name} — ${profile.role}`;
+export const alt = `${profile.name} | ${profile.role}`;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 

@@ -167,7 +167,7 @@ export function ProjectForm({ email }: { email: string }) {
         <span className={styles.doneBadge}>
           <Icon name="check" className="size-7" strokeWidth={2.5} />
         </span>
-        <h3 className="lp-h3 mt-5 text-xl">Thanks, {values.name.split(' ')[0]} — enquiry sent.</h3>
+        <h3 className="lp-h3 mt-5 text-xl">Thanks, {values.name.split(' ')[0]}. Enquiry sent.</h3>
         <p className="mt-2 max-w-sm text-sm leading-relaxed text-lp-body">
           You will get a reply at <strong className="text-lp-ink">{values.email}</strong> with either a
           concrete scope or a short list of questions.
@@ -230,7 +230,7 @@ export function ProjectForm({ email }: { email: string }) {
           <legend data-step-heading tabIndex={-1} className={styles.legend}>
             What do you need built?
           </legend>
-          <p className={styles.hint}>Pick the closest match. It only shapes the first reply — nothing is locked in.</p>
+          <p className={styles.hint}>Pick the closest match. It only shapes the first reply. Nothing is locked in.</p>
           <div className={styles.needGrid}>
             {NEED_TYPES.map((need) => (
               <label key={need} className={styles.need}>
@@ -373,7 +373,7 @@ export function ProjectForm({ email }: { email: string }) {
               { label: 'Need', value: values.needType, step: 0 },
               { label: 'Budget', value: values.budget, step: 1 },
               { label: 'Timeline', value: values.timeline, step: 1 },
-              { label: 'Stack', value: values.currentStack.trim() || '—', step: 1 },
+              { label: 'Stack', value: values.currentStack.trim() || '-', step: 1 },
             ].map((row) => (
               <div key={row.label}>
                 <dt>{row.label}</dt>

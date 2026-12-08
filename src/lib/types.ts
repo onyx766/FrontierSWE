@@ -310,10 +310,10 @@ export const NEED_TYPES = [
 export type NeedType = (typeof NEED_TYPES)[number];
 
 export const BUDGET_RANGES = [
-  'Under $1k — small task',
-  '$1k — $5k',
-  '$5k — $15k',
-  '$15k — $50k',
+  'Under $1k (small task)',
+  '$1k to $5k',
+  '$5k to $15k',
+  '$15k to $50k',
   '$50k+',
   'Not sure yet',
 ] as const;
@@ -324,7 +324,7 @@ export const TIMELINES = [
   'ASAP / urgent',
   'Within 2 weeks',
   'Within 1 month',
-  '1 — 3 months',
+  '1 to 3 months',
   'Flexible',
 ] as const;
 

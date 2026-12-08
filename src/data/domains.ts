@@ -88,7 +88,7 @@ export const domains: Record<DomainId, Domain> = {
     title: 'Core Engine',
     tagline: 'Backend services, API architecture and system design.',
     summary:
-      'The service layer everything else depends on: HTTP and async APIs, domain boundaries, authentication, background work and third-party integrations. The goal is a backend that stays understandable at the tenth feature, not just the first — explicit contracts, typed boundaries, and failure handling designed in rather than bolted on.',
+      'The service layer everything else depends on: HTTP and async APIs, domain boundaries, authentication, background work and third-party integrations. The goal is a backend that stays understandable at the tenth feature, not just the first: explicit contracts, typed boundaries, and failure handling designed in rather than bolted on.',
     capabilities: [
       {
         title: 'API architecture',
@@ -170,7 +170,7 @@ export const domains: Record<DomainId, Domain> = {
       {
         title: 'AI agents & tool calling',
         description:
-          'Agent loops with typed tool definitions, argument validation, permission boundaries, step limits, idempotent side effects and full traces of every decision — so behaviour can be debugged instead of guessed at.',
+          'Agent loops with typed tool definitions, argument validation, permission boundaries, step limits, idempotent side effects and full traces of every decision, so behaviour can be debugged instead of guessed at.',
       },
       {
         title: 'RAG systems',
@@ -190,7 +190,7 @@ export const domains: Record<DomainId, Domain> = {
       {
         title: 'AI automation',
         description:
-          'Internal workflows where a model does the judgement-heavy step and deterministic code does everything else — classification, extraction, routing, summarisation, triage.',
+          'Internal workflows where a model does the judgement-heavy step and deterministic code does everything else: classification, extraction, routing, summarisation, triage.',
       },
     ],
     stack: [
@@ -233,7 +233,7 @@ export const domains: Record<DomainId, Domain> = {
     title: 'Data',
     tagline: 'PostgreSQL, Redis, caching, queues and query performance.',
     summary:
-      'Most systems that feel slow are not short of servers — they are short of indexes, or they are doing work twice. This is schema design, query optimisation, caching with an invalidation story, and queues that give you back-pressure instead of silent loss.',
+      'Most systems that feel slow are not short of servers. They are short of indexes, or they are doing work twice. This is schema design, query optimisation, caching with an invalidation story, and queues that give you back-pressure instead of silent loss.',
     capabilities: [
       {
         title: 'PostgreSQL architecture',
@@ -386,7 +386,7 @@ export const domains: Record<DomainId, Domain> = {
       {
         title: 'AWS deployment',
         description:
-          'Container services, managed Postgres and Redis, object storage, secrets management, load balancing and sensible network boundaries — sized to the project rather than to a reference architecture.',
+          'Container services, managed Postgres and Redis, object storage, secrets management, load balancing and sensible network boundaries, all sized to the project rather than to a reference architecture.',
       },
       {
         title: 'CI/CD pipelines',

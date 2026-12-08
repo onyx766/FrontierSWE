@@ -117,7 +117,7 @@ export const principles: { title: string; body: string }[] = [
   },
   {
     title: 'Make the unsafe path unavailable',
-    body: 'Correctness that depends on everyone remembering a rule fails eventually. Where it matters — tenant scoping, validation, idempotency — the wrong way should not compile.',
+    body: 'Correctness that depends on everyone remembering a rule fails eventually. Where it matters (tenant scoping, validation, idempotency) the wrong way should not compile.',
   },
   {
     title: 'Boring infrastructure, interesting product',

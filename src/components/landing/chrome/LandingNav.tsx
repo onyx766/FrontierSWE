@@ -143,7 +143,7 @@ export function LandingNav() {
       )}
     >
       <div className="lp-container flex h-16 items-center justify-between gap-6 md:h-[4.5rem]">
-        <a href="#home" className="group shrink-0 rounded-lg" aria-label={`${profile.name} — home`}>
+        <a href="#home" className="group shrink-0 rounded-lg" aria-label={`${profile.name} | home`}>
           <Logo uid="nav" name={profile.name} />
         </a>
 

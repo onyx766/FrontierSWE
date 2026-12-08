@@ -14,12 +14,12 @@ import { buildMetadata, personSchema } from '@/lib/seo';
 
 export const metadata: Metadata = {
   ...buildMetadata({
-    title: `${profile.name} — ${profile.role}`,
+    title: `${profile.name} | ${profile.role}`,
     description: profile.tagline,
     path: '/',
   }),
   // Absolute: the root template would otherwise append the name a second time.
-  title: { absolute: `${profile.name} — ${profile.role}` },
+  title: { absolute: `${profile.name} | ${profile.role}` },
 };
 
 /** The homepage is the one light page; the browser chrome should match it. */

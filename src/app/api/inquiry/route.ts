@@ -59,9 +59,9 @@ function enquiryText(payload: InquiryPayload): string {
     `Need:      ${payload.needType}`,
     `Budget:    ${payload.budget}`,
     `Timeline:  ${payload.timeline}`,
-    `Stack:     ${payload.currentStack || '—'}`,
+    `Stack:     ${payload.currentStack || '-'}`,
     `From:      ${payload.name} <${payload.email}>`,
-    `Company:   ${payload.company || '—'}`,
+    `Company:   ${payload.company || '-'}`,
     '',
     payload.description,
   ].join('\n');
@@ -80,9 +80,9 @@ function enquiryHtml(payload: InquiryPayload): string {
     ['Need', payload.needType],
     ['Budget', payload.budget],
     ['Timeline', payload.timeline],
-    ['Stack', payload.currentStack || '—'],
+    ['Stack', payload.currentStack || '-'],
     ['From', `${payload.name} <${payload.email}>`],
-    ['Company', payload.company || '—'],
+    ['Company', payload.company || '-'],
   ];
   const cells = rows
     .map(
@@ -116,7 +116,7 @@ async function sendEmail(payload: InquiryPayload, apiKey: string, to: string): P
       from,
       to: [to],
       reply_to: payload.email,
-      subject: `New project enquiry: ${payload.needType} — ${payload.name}`,
+      subject: `New project enquiry: ${payload.needType} | ${payload.name}`,
       text: enquiryText(payload),
       html: enquiryHtml(payload),
     }),
