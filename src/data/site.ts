@@ -5,10 +5,16 @@ export const SITE_SHORT_NAME = 'Onyx';
 export const SITE_DESCRIPTION =
   'Senior AI / Full-Stack Engineer. Production AI systems, scalable backends, SaaS products. 6+ years. Available for projects.';
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(
-  /\/$/,
-  '',
-);
+// Order: explicit env var, then Vercel's production domain, then localhost for
+// dev. Never fall back to localhost in a production build — crawlers (Discord,
+// Slack, LinkedIn) would be handed an og:image URL they cannot reach.
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const fallbackUrl =
+  process.env.NODE_ENV === 'production'
+    ? `https://${vercelHost ?? 'onyxdev766.vercel.app'}`
+    : 'http://localhost:3000';
+
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? fallbackUrl).replace(/\/$/, '');
 
 /** Homepage sections the 3D world links back to. */
 export const sectionHref = {
