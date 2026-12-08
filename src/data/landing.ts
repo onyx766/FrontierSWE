@@ -330,8 +330,8 @@ export const archiveProjects: LandingProject[] = [
       'One canonical evidence snapshot behind the dashboard, reports, exports and Outcome Card',
     ],
     stack: ['Next.js', 'React', 'TypeScript', 'Supabase / PostgreSQL', 'Perplexity Sonar', 'Fly.io workers'],
-    href: 'https://zypact.com',
-    host: 'zypact.com',
+    href: 'https://zypact.vercel.app',
+    host: 'zypact.vercel.app',
     screenshot: { src: '/projects/zypact.jpg', alt: 'The Zypact homepage' },
     architecture: {
       layers: [
